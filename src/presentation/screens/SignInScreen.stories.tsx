@@ -10,6 +10,10 @@ class MockAuthService implements IAuthService {
   async signIn(): Promise<User> {
     return { id: 'storybook', email: 'storybook@example.com' };
   }
+
+  async signUp(): Promise<void> {
+    return;
+  }
 }
 
 const meta = {

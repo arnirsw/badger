@@ -7,8 +7,12 @@ import { Controller } from 'react-hook-form';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { TextField } from '../components/TextField';
 import { useSignInViewModel } from '../hooks/useSignInViewModel';
+import { LinkButton } from '../components/LinkButton';
 
-export function SignInScreen(props?: { storybookState?: { isSubmitting?: boolean } }) {
+export function SignInScreen(props?: {
+  onGoToSignUp?: () => void;
+  storybookState?: { isSubmitting?: boolean };
+}) {
   const { form, onSubmit, canSubmit, isSubmitting, submitError } = useSignInViewModel();
   const forcedSubmitting = props?.storybookState?.isSubmitting;
   const resolvedIsSubmitting = forcedSubmitting ?? isSubmitting;
@@ -86,6 +90,7 @@ export function SignInScreen(props?: { storybookState?: { isSubmitting?: boolean
                     disabled={!resolvedCanSubmit}
                     loading={resolvedIsSubmitting}
                   />
+                  {props?.onGoToSignUp ? <LinkButton label="Create an account" onPress={props.onGoToSignUp} /> : null}
                   <Text className="text-zinc-400 text-xs mt-4 text-center">
                     By continuing, you agree to our Terms and Privacy Policy.
                   </Text>
