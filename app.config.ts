@@ -30,6 +30,7 @@ const config: ExpoConfig = {
   web: {
     favicon: './assets/favicon.png',
   },
+  plugins: ['@react-native-community/datetimepicker'],
   extra: {
     supabaseUrl,
     supabaseAnonKey,

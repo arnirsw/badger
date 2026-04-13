@@ -8,8 +8,12 @@ import { PrimaryButton } from '../components/PrimaryButton';
 import { TextField } from '../components/TextField';
 import { useSignInViewModel } from '../hooks/useSignInViewModel';
 
-export function SignInScreen() {
+export function SignInScreen(props?: { storybookState?: { isSubmitting?: boolean } }) {
   const { form, onSubmit, canSubmit, isSubmitting, submitError } = useSignInViewModel();
+  const forcedSubmitting = props?.storybookState?.isSubmitting;
+  const resolvedIsSubmitting = forcedSubmitting ?? isSubmitting;
+  const resolvedCanSubmit = forcedSubmitting ? false : canSubmit;
+  const resolvedOnSubmit = forcedSubmitting ? () => {} : onSubmit;
 
   return (
     <LinearGradient
@@ -77,10 +81,10 @@ export function SignInScreen() {
 
                 <View className="pt-2">
                   <PrimaryButton
-                    label={isSubmitting ? 'Signing in…' : 'Sign in'}
-                    onPress={onSubmit}
-                    disabled={!canSubmit}
-                    loading={isSubmitting}
+                    label={resolvedIsSubmitting ? 'Signing in…' : 'Sign in'}
+                    onPress={resolvedOnSubmit}
+                    disabled={!resolvedCanSubmit}
+                    loading={resolvedIsSubmitting}
                   />
                   <Text className="text-zinc-400 text-xs mt-4 text-center">
                     By continuing, you agree to our Terms and Privacy Policy.
